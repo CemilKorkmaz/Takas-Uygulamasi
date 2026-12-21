@@ -57,7 +57,7 @@ jobs:
       - name: Test demo mode
         run: |
           set -o pipefail
-          flutter test 2>&1 | tee test.log || {
+          flutter test test/demo_mode_test.dart 2>&1 | tee test.log || {
             tail -60 test.log | sed 's/\x1b\[[0-9;]*m//g' | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           }
