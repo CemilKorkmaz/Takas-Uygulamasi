@@ -9,6 +9,7 @@ import '../../core/constants/cities.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/glass.dart';
 import '../../providers/providers.dart';
+import '../../demo/demo_notice.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});
@@ -39,6 +40,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   }
 
   Future<void> _save() async {
+    if (ref.read(demoModeProvider)) {
+      await showDemoNotice(context);
+      return;
+    }
     final user = ref.read(currentUserDocProvider).valueOrNull;
     final authUser = ref.read(authServiceProvider).currentUser;
     if (user == null || authUser == null) return;

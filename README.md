@@ -86,3 +86,13 @@ flutter run
 - Bu depo şu an Flutter/Dart kaynak kodunu içerir; platform klasörleri (`android/`, `ios/`) Flutter CLI ile oluşturulabilir (`flutter create .` mevcut kaynakları koruyarak birleştirmek için dikkatli kullanılmalıdır).
 - Push bildirimleri için platform tarafı FCM yapılandırması (APNs anahtarı, Android bildirim kanalı vb.) ayrıca tamamlanmalıdır.
 - UI, iOS esintili koyu cam/blur görünümü hedefler; `GlassSurface` ve `GlassBackground` bileşenleri bu temayı sağlar.
+
+## Demo modu
+
+Giriş ekranındaki **Demo olarak incele** düğmesiyle Firebase hesabı olmadan
+uygulamanın içini gezebilirsiniz. Ürünler, kullanıcılar, teklifler ve
+bildirimler yerel örnek verilerdir. Ürün ekleme, profil kaydetme ve teklif
+işlemleri demo modunda gerçek işlem yapmaz veya veri kaydetmez. Profil
+sekmesindeki çıkış simgesiyle giriş ekranına dönebilirsiniz. Demo oturumu
+uygulama kapatıldığında sona erer. Gerçek giriş ve kayıt için yukarıdaki
+Firebase kurulumunun tamamlanması gerekir.

@@ -149,6 +149,21 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       filled: false,
                       onPressed: _loading ? null : _google,
                     ),
+                    const SizedBox(height: 12),
+                    GlassButton(
+                      label: 'Demo olarak incele',
+                      icon: CupertinoIcons.eye,
+                      filled: false,
+                      onPressed: _loading ? null : () {
+                        ref.read(demoModeProvider.notifier).state = true;
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Hesap oluşturmadan örnek verilerle gez. Gerçek işlem yapılmaz.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppColors.textTertiary, fontSize: 12),
+                    ),
                     const SizedBox(height: 16),
                     CupertinoButton(
                       padding: EdgeInsets.zero,

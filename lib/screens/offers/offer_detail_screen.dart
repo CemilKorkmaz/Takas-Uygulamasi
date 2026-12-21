@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/glass.dart';
 import '../../models/swap_offer.dart';
+import '../../demo/demo_notice.dart';
 import '../../providers/providers.dart';
 
 class OfferDetailScreen extends ConsumerStatefulWidget {
@@ -32,7 +33,7 @@ class _OfferDetailScreenState extends ConsumerState<OfferDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final offerAsync = ref.watch(offerByIdProvider(widget.offerId));
-    final uid = ref.watch(authStateProvider).valueOrNull?.uid;
+    final uid = ref.watch(currentUserIdProvider);
 
     return GlassScaffold(
       navigationBar: CupertinoNavigationBar(
@@ -343,6 +344,10 @@ class _OfferDetailScreenState extends ConsumerState<OfferDetailScreen> {
   }
 
   Future<void> _run(Future<void> Function() action) async {
+    if (ref.read(demoModeProvider)) {
+      await showDemoNotice(context);
+      return;
+    }
     setState(() => _busy = true);
     try {
       await action();

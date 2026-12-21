@@ -12,8 +12,6 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userRepo = ref.watch(userRepositoryProvider);
-    final itemsRepo = ref.watch(itemRepositoryProvider);
     final reviewsAsync = ref.watch(userReviewsProvider(userId));
 
     return GlassScaffold(
@@ -28,7 +26,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
       ),
       child: StreamBuilder(
-        stream: userRepo.watchUser(userId),
+        stream: ref.watch(userByIdProvider(userId).stream),
         builder: (context, snapshot) {
           final user = snapshot.data;
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -96,7 +94,7 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
               StreamBuilder(
-                stream: itemsRepo.watchUserItems(userId),
+                stream: ref.watch(userItemsProvider(userId).stream),
                 builder: (context, snap) {
                   final items = (snap.data ?? []).where((i) => i.isActive).toList();
                   if (snap.connectionState == ConnectionState.waiting) {

@@ -6,12 +6,9 @@ import '../../core/constants/categories.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/glass.dart';
 import '../../models/item.dart';
+import '../../demo/demo_notice.dart';
 import '../../models/swap_offer.dart';
 import '../../providers/providers.dart';
-
-final _itemProvider = StreamProvider.family<Item?, String>((ref, id) {
-  return ref.watch(itemRepositoryProvider).watchItem(id);
-});
 
 class ItemDetailScreen extends ConsumerWidget {
   const ItemDetailScreen({super.key, required this.itemId});
@@ -19,7 +16,7 @@ class ItemDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final itemAsync = ref.watch(_itemProvider(itemId));
+    final itemAsync = ref.watch(itemByIdProvider(itemId));
     return itemAsync.when(
       data: (item) {
         if (item == null) {
@@ -51,9 +48,9 @@ class _ItemDetailBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final me = ref.watch(authStateProvider).valueOrNull;
+    final uid = ref.watch(currentUserIdProvider);
     final category = CategoryCatalog.byId(item.categoryId);
-    final isMine = me?.uid == item.ownerId;
+    final isMine = uid == item.ownerId;
 
     return GlassScaffold(
       navigationBar: CupertinoNavigationBar(
@@ -185,6 +182,10 @@ class _ItemDetailBody extends ConsumerWidget {
       );
 
   void _showOfferSheet(BuildContext context, WidgetRef ref, Item targetItem) {
+    if (ref.read(demoModeProvider)) {
+      showDemoNotice(context);
+      return;
+    }
     final myItems = ref.read(myItemsProvider).valueOrNull ?? [];
     final activeMine = myItems.where((i) => i.isActive).toList();
     showCupertinoModalPopup<void>(

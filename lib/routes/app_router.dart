@@ -14,15 +14,16 @@ import '../screens/profile/profile_screen.dart';
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authStateProvider);
+  final demoMode = ref.watch(demoModeProvider);
+  final authState = demoMode ? null : ref.watch(authStateProvider);
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
     redirect: (context, state) {
-      final loggedIn = authState.valueOrNull != null;
+      final loggedIn = demoMode || authState?.valueOrNull != null;
       final loggingIn = state.matchedLocation == '/auth';
-      if (authState.isLoading) return null;
+      if (!demoMode && authState!.isLoading) return null;
       if (!loggedIn && !loggingIn) return '/auth';
       if (loggedIn && loggingIn) return '/';
       return null;

@@ -109,7 +109,7 @@ class _NotificationTile extends ConsumerWidget {
       padding: const EdgeInsets.all(14),
       opacity: notification.isRead ? 0.08 : 0.14,
       onTap: () async {
-        if (!notification.isRead) {
+        if (!notification.isRead && !ref.read(demoModeProvider)) {
           await ref.read(notificationRepositoryProvider).markAsRead(notification.id);
         }
         if (notification.relatedOfferId != null && context.mounted) {

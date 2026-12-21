@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/glass.dart';
 import '../../models/item.dart';
 import '../../providers/providers.dart';
+import '../../demo/demo_notice.dart';
 
 class AddItemScreen extends ConsumerStatefulWidget {
   const AddItemScreen({super.key});
@@ -51,6 +52,10 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
   }
 
   Future<void> _save() async {
+    if (ref.read(demoModeProvider)) {
+      await showDemoNotice(context);
+      return;
+    }
     final user = ref.read(currentUserDocProvider).valueOrNull;
     final authUser = ref.read(authServiceProvider).currentUser;
     if (user == null || authUser == null) {

@@ -36,6 +36,23 @@ class _MainShellState extends ConsumerState<MainShell> {
       child: Stack(
         children: [
           Positioned.fill(child: pages[_index]),
+          if (ref.watch(demoModeProvider))
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 100,
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: const Color(0xEE171C2E),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text('Demo modu · Örnek veriler',
+                      style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                ),
+              ),
+            ),
           Positioned(
             left: 16,
             right: 16,

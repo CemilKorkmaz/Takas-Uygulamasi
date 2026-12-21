@@ -40,7 +40,13 @@ class MyProfileScreen extends ConsumerWidget {
                       ),
                       CupertinoButton(
                         padding: EdgeInsets.zero,
-                        onPressed: () => ref.read(authServiceProvider).signOut(),
+                        onPressed: () {
+                          if (ref.read(demoModeProvider)) {
+                            ref.read(demoModeProvider.notifier).state = false;
+                          } else {
+                            ref.read(authServiceProvider).signOut();
+                          }
+                        },
                         child: const Icon(CupertinoIcons.square_arrow_right, color: AppColors.danger, size: 26),
                       ),
                     ],
